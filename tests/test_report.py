@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 
-from lmscan.report import format_report, format_json
-from lmscan.scanner import scan
+from veridex.report import format_report, format_json
+from veridex.scanner import scan
 
 
 _SAMPLE_TEXT = (

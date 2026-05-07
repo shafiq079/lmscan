@@ -1,4 +1,4 @@
-"""Allow running lmscan as ``python -m lmscan``."""
+"""Allow running veridex as ``python -m veridex``."""
 from __future__ import annotations
 
 import sys

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from lmscan.detector import detect_paragraphs
-from lmscan.scanner import scan_mixed
-from lmscan._types import ParagraphScore, ScanResult
+from veridex.detector import detect_paragraphs
+from veridex.scanner import scan_mixed
+from veridex._types import ParagraphScore, ScanResult
 
 
 _HUMAN_PARA = (
@@ -73,7 +73,7 @@ def test_scan_mixed_returns_both():
 
 
 def test_scan_mixed_result_matches_scan():
-    from lmscan.scanner import scan
+    from veridex.scanner import scan
 
     result_mixed, _ = scan_mixed(_MIXED_TEXT)
     result_plain = scan(_MIXED_TEXT)

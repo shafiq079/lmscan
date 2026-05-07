@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-from lmscan.perplexity import (
+from veridex.perplexity import (
     PerplexityResult,
     compute_perplexity,
     _char_idx,

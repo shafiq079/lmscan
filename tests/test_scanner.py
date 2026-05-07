@@ -3,8 +3,8 @@ from __future__ import annotations
 import os
 import tempfile
 
-from lmscan.scanner import scan, scan_file
-from lmscan._types import ScanResult
+from veridex.scanner import scan, scan_file
+from veridex._types import ScanResult
 
 
 def test_scan_basic():
@@ -38,7 +38,7 @@ def test_scan_file_with_tempfile():
 
 def test_scan_file_nonexistent():
     try:
-        scan_file("/tmp/_nonexistent_lmscan_test_file_999.txt")
+        scan_file("/tmp/_nonexistent_veridex_test_file_999.txt")
         assert False, "Expected FileNotFoundError"
     except FileNotFoundError:
         pass

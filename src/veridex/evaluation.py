@@ -1,4 +1,4 @@
-"""ROC / AUC evaluation utilities for the lmscan detector.
+"""ROC / AUC evaluation utilities for the veridex detector.
 
 Computes Receiver Operating Characteristic curves and Area Under Curve
 from labeled text samples.  Provides proper statistical evaluation

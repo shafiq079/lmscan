@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from lmscan.scanner import scan
-from lmscan.report import format_html
-from lmscan._types import ScanResult, TextFeatures, ModelMatch, SentenceScore
+from veridex.scanner import scan
+from veridex.report import format_html
+from veridex._types import ScanResult, TextFeatures, ModelMatch, SentenceScore
 
 
 def _make_result(ai_prob: float, **kwargs) -> ScanResult:

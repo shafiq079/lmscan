@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ai-assignment-authenticity-scanner"
+name = "veridex"
 version = "0.6.1"
-description = "Detect AI-generated text and fingerprint which LLM wrote it. Open-source GPTZero alternative. Zero dependencies, works offline."
+description = "An explainable AI content detection engine for educational text authenticity support."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.9"
@@ -43,13 +43,13 @@ dependencies = []
 
 [project.optional-dependencies]
 web = ["streamlit>=1.30.0"]
-all = ["lmscan[web]"]
+all = ["streamlit>=1.30.0"]
 
 [project.scripts]
-lmscan = "lmscan.cli:main"
+veridex = "veridex.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/lmscan"]
+packages = ["src/veridex"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

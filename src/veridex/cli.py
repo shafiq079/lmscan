@@ -7,7 +7,7 @@ from . import __version__
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="lmscan",
+        prog="veridex",
         description="\U0001f50d Detect AI-generated text and fingerprint which LLM wrote it",
     )
     parser.add_argument("input", nargs="?", help="Text string or file path to scan. Use '-' for stdin.")
@@ -18,7 +18,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--sentences", action="store_true", help="Show per-sentence analysis")
     parser.add_argument("--threshold", type=float, default=0.0, help="Exit with code 1 if AI probability exceeds threshold (for CI)")
     parser.add_argument("--language", choices=["en", "fr", "es", "de", "pt", "auto"], default="auto", help="Text language (default: auto-detect)")
-    parser.add_argument("--web", action="store_true", help="Launch web UI (requires: pip install lmscan[web])")
+    parser.add_argument("--web", action="store_true", help="Launch web UI (requires: pip install veridex[web])")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
 
     args = parser.parse_args(argv)
@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         from .web import launch, check_streamlit
 
         if not check_streamlit():
-            print("Error: streamlit is required. Install with: pip install lmscan[web]", file=sys.stderr)
+            print("Error: streamlit is required. Install with: pip install veridex[web]", file=sys.stderr)
             return 1
         launch()
         return 0

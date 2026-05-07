@@ -1,7 +1,7 @@
 """Tests for the web UI module."""
 from __future__ import annotations
 
-from lmscan.web import check_streamlit
+from veridex.web import check_streamlit
 
 
 class TestWebUI:
@@ -15,5 +15,5 @@ class TestWebUI:
         import pytest
 
         with pytest.raises(RuntimeError, match="Streamlit"):
-            from lmscan.web import launch
+            from veridex.web import launch
             launch()

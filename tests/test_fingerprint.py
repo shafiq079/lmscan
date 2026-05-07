@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from lmscan.fingerprint import fingerprint, identify_slop_phrases, _MODEL_PROFILES
-from lmscan._types import ModelMatch
+from veridex.fingerprint import fingerprint, identify_slop_phrases, _MODEL_PROFILES
+from veridex._types import ModelMatch
 
 
 _GPT4_TEXT = (

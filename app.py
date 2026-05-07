@@ -12,7 +12,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Assignment Authenticity Detection</title>
+<title>Veridex AI Content Detection Engine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -1151,7 +1151,7 @@ def api_scan():
 
         try:
             result = subprocess.run(
-                [sys.executable, "-m", "lmscan", file_path, "--sentences", "--format", "json"],
+                [sys.executable, "-m", "veridex", file_path, "--sentences", "--format", "json"],
                 capture_output=True,
                 text=True,
                 timeout=60,
@@ -1161,11 +1161,11 @@ def api_scan():
             return jsonify(data)
 
         except subprocess.TimeoutExpired:
-            return jsonify({"error": "lmscan timed out. Try a shorter text."}), 504
+            return jsonify({"error": "veridex timed out. Try a shorter text."}), 504
 
         except subprocess.CalledProcessError as e:
             return jsonify({
-                "error":   "lmscan failed to analyze the text.",
+                "error":   "veridex failed to analyze the text.",
                 "details": e.stderr or e.stdout,
             }), 500
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from lmscan.evaluation import (
+from veridex.evaluation import (
     ROCResult,
     ROCPoint,
     compute_roc,

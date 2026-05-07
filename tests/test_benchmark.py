@@ -1,7 +1,7 @@
 """Tests for the benchmark module."""
 from __future__ import annotations
 
-from lmscan.benchmark import (
+from veridex.benchmark import (
     BenchmarkResult,
     BenchmarkSample,
     format_benchmark_report,

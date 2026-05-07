@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from lmscan.fingerprint import fingerprint, _MODEL_PROFILES
+from veridex.fingerprint import fingerprint, _MODEL_PROFILES
 
 
 def test_qwen_fingerprint_exists():

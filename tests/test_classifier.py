@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from lmscan.classifier import (
+from veridex.classifier import (
     ClassifierResult,
     classify,
     classify_text,
@@ -18,8 +18,8 @@ from lmscan.classifier import (
     _WEIGHTS,
     _BIAS,
 )
-from lmscan.features import extract_features
-from lmscan._types import TextFeatures
+from veridex.features import extract_features
+from veridex._types import TextFeatures
 
 
 # ── Fixtures ─────────────────────────────────────────────────────────────────

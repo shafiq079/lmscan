@@ -1,4 +1,4 @@
-# AI Assignment Authenticity Scanner
+# Veridex AI Content Detection Engine
 
 This project is an offline AI text detection prototype designed for educational assessment support. It scans submitted text and estimates whether the writing looks human-written, mixed, or AI-generated.
 

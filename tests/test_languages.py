@@ -1,7 +1,7 @@
 """Tests for multilingual support."""
 from __future__ import annotations
 
-from lmscan.languages import (
+from veridex.languages import (
     LanguageConfig,
     detect_language,
     get_language_config,

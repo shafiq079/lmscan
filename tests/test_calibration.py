@@ -1,8 +1,8 @@
-"""Tests for lmscan.calibration module."""
+"""Tests for veridex.calibration module."""
 
 from __future__ import annotations
 
-from lmscan.calibration import (
+from veridex.calibration import (
     CalibrationResult,
     ThresholdConfig,
     calibrate,

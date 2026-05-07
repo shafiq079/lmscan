@@ -1,9 +1,9 @@
-"""Web UI for lmscan — Streamlit-based demo interface.
+"""Web UI for veridex — Streamlit-based demo interface.
 
-Launch with: ``streamlit run -m lmscan.web`` or ``lmscan --web``.
+Launch with: ``streamlit run -m veridex.web`` or ``veridex --web``.
 
 Requires the optional ``streamlit`` dependency:
-``pip install lmscan[web]``
+``pip install veridex[web]``
 """
 from __future__ import annotations
 
@@ -19,13 +19,13 @@ def check_streamlit() -> bool:
 
 
 def launch() -> None:
-    """Launch the Streamlit web UI for lmscan.
+    """Launch the Streamlit web UI for veridex.
 
     Raises RuntimeError if streamlit is not installed.
     """
     if not _STREAMLIT_AVAILABLE:
         raise RuntimeError(
-            "Streamlit is required for the web UI. Install with: pip install lmscan[web]"
+            "Streamlit is required for the web UI. Install with: pip install veridex[web]"
         )
 
     import streamlit as st
@@ -35,9 +35,9 @@ def launch() -> None:
     from .languages import detect_language, list_languages
     from . import __version__
 
-    st.set_page_config(page_title="lmscan", page_icon="🔍", layout="wide")
-    st.title("🔍 lmscan — AI Text Forensics")
-    st.caption(f"v{__version__} · Open-source GPTZero alternative")
+    st.set_page_config(page_title="Veridex", page_icon="🔍", layout="wide")
+    st.title("🔍 Veridex — AI Text Forensics")
+    st.caption(f"v{__version__}")
 
     # Sidebar
     with st.sidebar:
@@ -48,8 +48,8 @@ def launch() -> None:
         show_mixed = st.checkbox("Show per-paragraph analysis", value=False)
         st.divider()
         st.markdown(
-            "[GitHub](https://github.com/stef41/lmscan) · "
-            "[PyPI](https://pypi.org/project/lmscan/)"
+            "[GitHub](https://github.com/stef41/veridex) · "
+            "[PyPI](https://pypi.org/project/veridex/)"
         )
 
     # Main input
@@ -155,9 +155,9 @@ def launch() -> None:
 
 
 def main() -> None:
-    """Entry point for ``python -m lmscan.web``."""
+    """Entry point for ``python -m veridex.web``."""
     if not _STREAMLIT_AVAILABLE:
-        print("Error: streamlit is required. Install with: pip install lmscan[web]", file=sys.stderr)
+        print("Error: streamlit is required. Install with: pip install veridex[web]", file=sys.stderr)
         sys.exit(1)
 
     import subprocess

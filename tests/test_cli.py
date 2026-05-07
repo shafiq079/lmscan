@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 import tempfile
 
-from lmscan.cli import main
+from veridex.cli import main
 
 
 def test_cli_version(capsys):
@@ -12,7 +12,7 @@ def test_cli_version(capsys):
     except SystemExit:
         pass
     captured = capsys.readouterr()
-    assert "lmscan" in captured.out
+    assert "veridex" in captured.out
 
 
 def test_cli_direct_text(capsys):
@@ -80,7 +80,7 @@ def test_cli_threshold_fail(capsys):
 
 
 def test_cli_nonexistent_file(capsys):
-    rc = main(["--file", "/tmp/_nonexistent_lmscan_cli_test_999.txt"])
+    rc = main(["--file", "/tmp/_nonexistent_veridex_cli_test_999.txt"])
     assert rc == 1
 
 

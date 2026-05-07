@@ -1,4 +1,4 @@
-"""Exhaustive edge-case tests for lmscan features, detector, report, and CLI."""
+"""Exhaustive edge-case tests for veridex features, detector, report, and CLI."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import tempfile
 
 import pytest
 
-from lmscan.features import (
+from veridex.features import (
     _count_syllables,
     _flesch_kincaid_grade,
     _split_paragraphs,
@@ -29,8 +29,8 @@ from lmscan.features import (
     word_entropy,
     zipf_deviation,
 )
-from lmscan._types import TextFeatures, ParagraphScore
-from lmscan.report import (
+from veridex._types import TextFeatures, ParagraphScore
+from veridex.report import (
     _signal_icon,
     _fmt_value,
     format_paragraph_report,
@@ -39,8 +39,8 @@ from lmscan.report import (
     format_directory_report,
     format_html,
 )
-from lmscan.scanner import scan, scan_file, scan_directory, scan_mixed
-from lmscan.cli import main
+from veridex.scanner import scan, scan_file, scan_directory, scan_mixed
+from veridex.cli import main
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -252,7 +252,7 @@ class TestFmtValue:
 class TestCLIEdgeCases:
     def test_html_format(self, tmp_path):
         f = tmp_path / "test.txt"
-        f.write_text("This is sample text for testing the HTML output format of lmscan.")
+        f.write_text("This is sample text for testing the HTML output format of veridex.")
         code = main(["--file", str(f), "--format", "html"])
         assert code == 0
 
@@ -271,7 +271,7 @@ class TestCLIEdgeCases:
 
     def test_dir_json_format(self, tmp_path):
         (tmp_path / "a.txt").write_text("Hello world, this is a test file with enough words.")
-        (tmp_path / "b.txt").write_text("Another test file for batch scanning with lmscan tool.")
+        (tmp_path / "b.txt").write_text("Another test file for batch scanning with veridex tool.")
         code = main(["--dir", str(tmp_path), "--format", "json"])
         assert code == 0
 
@@ -524,10 +524,10 @@ class TestFormatHTML:
         result = scan("This is a test sentence for HTML report generation.")
         html = format_html(result)
         assert "<html" in html or "<!DOCTYPE" in html.lower() or "<div" in html
-        assert "lmscan" in html.lower() or "AI" in html
+        assert "veridex" in html.lower() or "AI" in html
 
     def test_html_contains_score(self):
-        result = scan("Testing HTML generation with this sample text for lmscan.")
+        result = scan("Testing HTML generation with this sample text for veridex.")
         html = format_html(result)
         assert "%" in html  # AI probability percentage
 

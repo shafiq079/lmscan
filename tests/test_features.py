@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 
-from lmscan.features import (
+from veridex.features import (
     _tokenize,
     _split_sentences,
     _split_paragraphs,
@@ -20,7 +20,7 @@ from lmscan.features import (
     punctuation_entropy,
     extract_features,
 )
-from lmscan._types import TextFeatures
+from veridex._types import TextFeatures
 
 
 # ── Tokeniser / splitter helpers ─────────────────────────────────────────────

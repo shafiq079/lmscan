@@ -3,9 +3,9 @@ from __future__ import annotations
 import os
 import tempfile
 
-from lmscan.scanner import scan_directory
-from lmscan.report import format_directory_report
-from lmscan._types import ScanResult
+from veridex.scanner import scan_directory
+from veridex.report import format_directory_report
+from veridex._types import ScanResult
 
 
 def _make_dir(files: dict[str, str]) -> str:

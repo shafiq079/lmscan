@@ -2,7 +2,7 @@
 
 Ships pre-trained weights learned from a curated corpus of human-written
 and LLM-generated text.  The classifier operates on the 12-dimensional
-feature vector produced by :func:`lmscan.features.extract_features` and
+feature vector produced by :func:`veridex.features.extract_features` and
 returns a calibrated probability via Platt scaling.
 
 The training procedure (offline, see ``scripts/train_classifier.py``):

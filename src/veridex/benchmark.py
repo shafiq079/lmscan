@@ -1,4 +1,4 @@
-"""Benchmark lmscan against ground-truth samples.
+"""Benchmark veridex against ground-truth samples.
 
 Provides utilities to evaluate detection accuracy on labelled datasets,
 comparing precision, recall, and F1 across different text sources.
@@ -47,7 +47,7 @@ def run_benchmark(
     samples: list[BenchmarkSample],
     threshold: float = 0.5,
 ) -> BenchmarkResult:
-    """Run lmscan on labelled samples and compute accuracy metrics.
+    """Run veridex on labelled samples and compute accuracy metrics.
 
     Args:
         samples: List of labelled text samples.
@@ -137,7 +137,7 @@ def run_benchmark(
 def format_benchmark_report(result: BenchmarkResult) -> str:
     """Format benchmark results as a readable ASCII report."""
     lines: list[str] = []
-    lines.append("lmscan Benchmark Report")
+    lines.append("Veridex Benchmark Report")
     lines.append("=" * 50)
     lines.append(f"Samples: {result.total_samples} ({result.ai_samples} AI, {result.human_samples} human)")
     lines.append(f"Threshold: {result.threshold}")

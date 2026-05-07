@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from lmscan.detector import detect
-from lmscan._types import ScanResult, TextFeatures
+from veridex.detector import detect
+from veridex._types import ScanResult, TextFeatures
 
 
 # ── AI detection patterns ────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ def test_verdict_human_written():
 
 def test_verdict_thresholds():
     # Verify all verdict strings exist via the function
-    from lmscan.detector import _verdict
+    from veridex.detector import _verdict
     assert _verdict(0.90) == "AI-generated"
     assert _verdict(0.70) == "Likely AI"
     assert _verdict(0.50) == "Mixed"
@@ -67,7 +67,7 @@ def test_verdict_thresholds():
 
 
 def test_confidence_by_length():
-    from lmscan.detector import _confidence
+    from veridex.detector import _confidence
     short = TextFeatures(word_count=10)
     medium = TextFeatures(word_count=100)
     long_ = TextFeatures(word_count=500)
@@ -116,7 +116,7 @@ def test_scan_time_recorded():
 
 
 def test_generate_flags_slop():
-    from lmscan.detector import _generate_flags
+    from veridex.detector import _generate_flags
     feats = TextFeatures(
         slop_word_score=0.05,
         burstiness=0.5,
@@ -132,7 +132,7 @@ def test_generate_flags_slop():
 
 
 def test_generate_flags_empty():
-    from lmscan.detector import _generate_flags
+    from veridex.detector import _generate_flags
     feats = TextFeatures(
         slop_word_score=0.0,
         burstiness=0.8,
